@@ -26,6 +26,10 @@ class MenuRepo
             $menuSetting = system_setting('base.menu_setting');
         }
 
+        if (empty($menuSetting) || !isset($menuSetting['menus'])) {
+            return [];
+        }
+
         $locale = locale();
         $menus  = $menuSetting['menus'];
 

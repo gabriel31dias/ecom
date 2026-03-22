@@ -1,0 +1,31 @@
+<?php
+
+return [
+    'index'                    => 'Carrinho',
+    'added_to_cart'            => 'Adicionado ao carrinho',
+    'select_all'               => 'Selecionar todos',
+    'commodity'                => 'Produto',
+    'quantity'                 => 'Quantidade',
+    'subtotal'                 => 'Subtotal',
+    'product_total'            => 'Total dos produtos',
+    'customer_discount'        => 'Desconto do cliente',
+    'order_total'              => 'Total do pedido',
+    'shipping_fee'             => 'Frete',
+    'all'                      => 'Todos',
+    'selected'                 => 'Selecionados',
+    'to_checkout'              => 'Finalizar Compra',
+    'cart_empty'               => 'Seu carrinho está vazio',
+    'go_buy'                   => 'Você pode ir ver o que deseja comprar',
+    'go_shopping'              => 'Ir às compras',
+    'must_select'              => 'Por favor, selecione pelo menos um produto',
+    'mini'                     => 'Seu carrinho',
+    'delete'                   => 'Excluir',
+    'check_cart'               => 'Carrinho de Compras',
+
+    'invalid_customer'         => 'Cliente inválido.',
+    'empty_selected_products'  => 'Nenhum produto selecionado.',
+    'invalid_shipping_address' => 'Endereço de entrega inválido.',
+    'invalid_payment_address'  => 'Endereço de cobrança inválido.',
+    'invalid_shipping_method'  => 'Forma de entrega inválida.',
+    'invalid_payment_method'   => 'Forma de pagamento inválida.',
+];

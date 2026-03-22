@@ -92,10 +92,7 @@ function admin_name(): string
  */
 function load_settings()
 {
-    if (is_installer() || ! file_exists(__DIR__ . '/../storage/installed')) {
-        return;
-    }
-    $result = \Beike\Repositories\SettingRepo::getGroupedSettings();
+$result = \Beike\Repositories\SettingRepo::getGroupedSettings();
     config(['bk' => $result]);
 }
 

@@ -21,7 +21,7 @@ class SetLocaleFromSession
         $enabledLanguages = languages()->toArray();
         $rawPath = $this->getRawPath($request);
         $locale = $this->resolveLocale($request, $enabledLanguages, $rawPath);
-        $defaultLocale = system_setting('base.locale');
+        $defaultLocale = system_setting('base.locale') ?? config('app.locale', 'en');
 
         // 设置语言
         App::setLocale($locale);
@@ -129,6 +129,6 @@ class SetLocaleFromSession
             return $locale;
         }
 
-        return system_setting('base.locale');
+        return system_setting('base.locale') ?? config('app.locale', 'en');
     }
 }

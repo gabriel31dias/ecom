@@ -19,6 +19,7 @@ class WelcomeController extends BaseController
     private $languages = [
         'zh_cn' => '简体中文',
         'en'    => 'English',
+        'pt_BR' => 'Português',
     ];
 
     public function index()

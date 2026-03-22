@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'index'               => 'Minha Conta',
+    'revise_info'         => 'Editar Informações',
+    'collect'             => 'Favoritos',
+    'coupon'              => 'Cupom',
+    'my_order'            => 'Meus Pedidos',
+    'orders'              => 'Todos os Pedidos',
+    'pending_payment'     => 'Aguardando Pagamento',
+    'pending_send'        => 'Aguardando Envio',
+    'pending_receipt'     => 'Enviado',
+    'after_sales'         => 'Pós-venda',
+    'no_order'            => 'Você ainda não tem nenhum pedido!',
+    'to_buy'              => 'Fazer um pedido',
+    'order_number'        => 'Número do Pedido',
+    'order_time'          => 'Data do Pedido',
+    'state'               => 'Status',
+    'amount'              => 'Valor',
+    'check_details'       => 'Ver Detalhes',
+    'all'                 => 'Todos',
+    'items'               => 'Itens',
+    'verify_code_expired' => 'O código de verificação expirou (10 minutos), por favor tente novamente.',
+    'verify_code_error'   => 'Código de verificação inválido!',
+    'account_not_exist'   => 'Conta não encontrada!',
+];

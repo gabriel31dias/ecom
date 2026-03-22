@@ -112,7 +112,10 @@ class CheckoutService
         $customer                 = $this->customer;
         $checkoutData             = self::checkoutData();
         $checkoutData['customer'] = $customer;
-        $checkoutData['comment']  = request('comment');
+        $checkoutData['comment']       = request('comment');
+        $checkoutData['tax_id']        = request('tax_id');
+        $checkoutData['telephone']     = request('telephone');
+        $checkoutData['customer_name'] = request('customer_name');
         $this->validateConfirm($checkoutData);
 
         try {
@@ -189,6 +192,18 @@ class CheckoutService
         $paymentMethodCode = $current['payment_method_code'];
         if (! PluginRepo::paymentEnabled($paymentMethodCode)) {
             throw new \Exception(trans('shop/carts.invalid_payment_method'));
+        }
+
+        if (empty($checkoutData['customer_name'])) {
+            throw new \Exception('Por favor, informe seu nome completo.');
+        }
+
+        if (empty($checkoutData['tax_id'])) {
+            throw new \Exception('Por favor, informe seu CPF ou CNPJ.');
+        }
+
+        if (empty($checkoutData['telephone'])) {
+            throw new \Exception('Por favor, informe seu telefone.');
         }
 
         hook_action('service.checkout.validate_confirm.after', $checkoutData);

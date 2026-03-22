@@ -1,6 +1,6 @@
-<div class="header-content d-none d-lg-block">
+<div style="background:red" class="header-content d-none d-lg-block">
   @hook('admin.header.before')
-  <div class="header-wrap">
+  <div style="background:red" class="header-wrap">
     <div class="header-left">
       @hook('admin.header.left.before')
       <div class="logo">

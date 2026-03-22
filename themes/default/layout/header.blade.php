@@ -77,7 +77,7 @@
     </div>
   </div>
 
-  <div class="header-content d-none d-lg-block">
+  <div  class="header-content d-none d-lg-block">
     <div class="container-fluid navbar-expand-lg">
       @hookwrapper('header.menu.logo')
       <div class="logo"><a href="{{ shop_route('home.index') }}">

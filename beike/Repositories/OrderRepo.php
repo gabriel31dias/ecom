@@ -208,7 +208,10 @@ class OrderRepo
         $current    = $data['current']  ?? [];
         $carts      = $data['carts']    ?? [];
         $totals     = $data['totals']   ?? [];
-        $comment    = $data['comment']  ?? '';
+        $comment      = $data['comment']       ?? '';
+        $taxId        = $data['tax_id']        ?? '';
+        $telephone    = $data['telephone']     ?? '';
+        $customerName = $data['customer_name'] ?? '';
         $orderTotal = collect($totals)->where('code', 'order_total')->first();
 
         if ($customer) {
@@ -244,10 +247,11 @@ class OrderRepo
             'customer_group_id'      => $customer->customer_group_id ?? 0,
             'shipping_address_id'    => $shippingAddress->id         ?? 0,
             'payment_address_id'     => $paymentAddress->id          ?? 0,
-            'customer_name'          => $customer->name              ?? '',
+            'customer_name'          => $customerName ?: ($customer->name ?? ''),
             'email'                  => $email,
             'calling_code'           => $customer->calling_code ?? 0,
-            'telephone'              => $customer->telephone    ?? '',
+            'telephone'              => $telephone ?: ($customer->telephone ?? ''),
+            'tax_id'                 => preg_replace('/\D/', '', $taxId),
             'total'                  => $orderTotal['amount'],
             'locale'                 => locale(),
             'currency_code'          => $currencyCode,

@@ -37,6 +37,27 @@
           <div class="card-body p-lg-4">
             @hook('checkout.body.header')
 
+            <div class="checkout-black">
+              <h5 class="checkout-title">Dados para contato</h5>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Nome completo <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="checkout-customer-name" name="customer_name"
+                         placeholder="Seu nome completo" value="{{ current_customer()?->name ?? '' }}" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">CPF ou CNPJ <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="checkout-tax-id" name="tax_id"
+                         placeholder="000.000.000-00 ou 00.000.000/0001-00" maxlength="18" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Telefone / WhatsApp <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="checkout-telephone" name="telephone"
+                         placeholder="(00) 00000-0000" value="{{ current_customer()?->telephone ?? '' }}" required>
+                </div>
+              </div>
+            </div>
+
             @hookwrapper('checkout._address')
             @include('checkout._address')
             @endhookwrapper
@@ -197,8 +218,28 @@
           return;
         }
 
+        const taxId = $('#checkout-tax-id').val().trim();
+        const telephone = $('#checkout-telephone').val().trim();
+        const customerName = $('#checkout-customer-name').val().trim();
+
+        if (!customerName) {
+          layer.msg('Por favor, informe seu nome completo.');
+          return;
+        }
+        if (!taxId) {
+          layer.msg('Por favor, informe seu CPF ou CNPJ.');
+          return;
+        }
+        if (!telephone) {
+          layer.msg('Por favor, informe seu telefone.');
+          return;
+        }
+
         let data = {
-          comment: $('textarea[name=comment]').val()
+          comment:       $('textarea[name=comment]').val(),
+          tax_id:        taxId,
+          telephone:     telephone,
+          customer_name: customerName,
         }
 
         $http.post('/checkout/confirm', data).then((res) => {
@@ -215,6 +256,33 @@
       $('.guest-checkout-login').click(function (event) {
         bk.openLogin();
       });
+    });
+
+    // Máscara CPF/CNPJ
+    $('#checkout-tax-id').on('input', function () {
+      let v = $(this).val().replace(/\D/g, '');
+      if (v.length <= 11) {
+        v = v.replace(/(\d{3})(\d)/, '$1.$2')
+             .replace(/(\d{3})(\d)/, '$1.$2')
+             .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      } else {
+        v = v.replace(/(\d{2})(\d)/, '$1.$2')
+             .replace(/(\d{3})(\d)/, '$1.$2')
+             .replace(/(\d{3})(\d)/, '$1/$2')
+             .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+      }
+      $(this).val(v);
+    });
+
+    // Máscara telefone
+    $('#checkout-telephone').on('input', function () {
+      let v = $(this).val().replace(/\D/g, '');
+      if (v.length <= 10) {
+        v = v.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
+      } else {
+        v = v.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+      }
+      $(this).val(v);
     });
 
     const updateCheckout = (key, value, callback) => {

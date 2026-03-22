@@ -1,0 +1,18 @@
+{
+    "code": "mercado_pago",
+    "name": {
+        "en": "Pagamento via Pix",
+        "pt_BR": "Pagamento via Pix"
+    },
+    "description": {
+        "en": "Pay with Pix via Mercado Pago",
+        "pt_BR": "Pague com Pix pelo Mercado Pago"
+    },
+    "type": "payment",
+    "version": "v1.0.0",
+    "icon": "/image/logo.png",
+    "author": {
+        "name": "Custom",
+        "email": "dev@example.com"
+    }
+}
